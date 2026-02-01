@@ -1,0 +1,26 @@
+[package]
+name = "blech"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+fidget = "0.4.1"
+opencascade = {path = "../opencascade-rs/crates/opencascade" }
+three-d = { version = "0.18.2", features = ["egui", "egui-gui"] }
+cxx = "1"
+glam = { version = "0.24", features = ["bytemuck"] }
+itertools = "0.14.0"
+rand = "0.9.2"
+petgraph = "0.8.3"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+log = "0.4"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+console_error_panic_hook = "0.1"
+console_log = "1"
+# https://github.com/dtolnay/cxx/issues/1429#issuecomment-2646426955
+link-cplusplus = { version = "1", features = ["nothing"] }
